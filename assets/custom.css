@@ -1,0 +1,149 @@
+.amenities-slider {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 990px;
+    margin: 0 auto;
+}
+
+.amenities-slider .single-slider {
+    width: 100%;
+}
+
+#cookiePolicy.cookies-card {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 9999;
+    width: min(520px, calc(100% - 32px));
+    transform: translateX(-50%);
+    padding: 22px 24px 18px;
+    border: 1px solid #dfe7e3;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 12px 36px rgba(6, 52, 31, 0.18);
+    text-align: center;
+}
+
+#cookiePolicy .cookies-card__icon {
+    color: #0c8a50;
+    font-size: 28px;
+}
+
+#cookiePolicy .cookies-card__content {
+    margin: 10px 0 14px;
+    color: #42524a;
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+#cookiePolicy .cookies-card__content font,
+#cookiePolicy .cookies-card__content span {
+    font-size: 15px !important;
+}
+
+#cookiePolicy .cookies-card__btn {
+    display: flex;
+    justify-content: center;
+}
+
+#cookiePolicy .cookies-btn {
+    min-width: 150px;
+    padding: 10px 24px;
+    border: 0;
+    border-radius: 999px;
+    background: #0c8a50;
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.ticket-results-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(6, 52, 31, 0.58);
+}
+
+.ticket-results-modal.open {
+    display: flex;
+}
+
+.ticket-results-dialog {
+    position: relative;
+    width: min(520px, 100%);
+    padding: 28px;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 20px 50px rgba(6, 52, 31, 0.25);
+    text-align: center;
+}
+
+.ticket-results-dialog h3 {
+    margin: 0 0 12px;
+    color: #0e1f18;
+}
+
+.ticket-results-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    border: 0;
+    background: transparent;
+    color: #6b7a72;
+    font-size: 28px;
+    line-height: 1;
+}
+
+.ticket-fare-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.ticket-fare-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 10px;
+    border: 1px solid #dfe7e3;
+    border-radius: 12px;
+    color: #42524a;
+}
+
+.ticket-fare-card strong {
+    color: #0c8a50;
+    font-size: 20px;
+}
+
+.ticket-book-whatsapp {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 999px;
+    background: #128c50;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.ticket-book-whatsapp:hover {
+    background: #0a6f3d;
+    color: #ffffff;
+}
+
+.ticket-book-whatsapp[aria-disabled="true"] {
+    pointer-events: none;
+    opacity: 0.55;
+}
+
+.ticket-fare-card.executive {
+    border-color: #d9a441;
+    background: #fffaf0;
+}
