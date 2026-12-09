@@ -48,7 +48,7 @@
     
     <!-- Custom Link -->
     <link rel="stylesheet" href="assets/main.css">
-    <link rel="stylesheet" href="assets/custom.css?v=booking-flow-6">
+    <link rel="stylesheet" href="assets/custom.css?v=booking-flow-7">
     
     </head>
 
@@ -1458,7 +1458,6 @@ canvas.gl-snow{
             var selectedTrip = null;
             var selectedSeats = [];
             var passengerData = {};
-            var farePerSeat = 1700;
             var seatRows = [
                 ['1', '2', 'aisle', '', '', '', ''],
                 ['3', '4', 'aisle', '5', '6', '7', ''],
@@ -1561,8 +1560,10 @@ canvas.gl-snow{
                     return {
                         title: spec.title,
                         departure: spec.departure,
-                        ticketClass: 'Regular',
-                        fare: farePerSeat,
+                        fareOptions: [
+                            { ticketClass: 'Regular', fare: 1700 },
+                            { ticketClass: 'Executive', fare: 2200 }
+                        ],
                         seatsLeft: seatsLeft,
                         seatStatuses: seatStatuses,
                         index: index
@@ -1586,17 +1587,27 @@ canvas.gl-snow{
                     var content = document.createElement('div');
                     content.className = 'ticket-trip-content';
                     content.appendChild(createTextElement('h4', 'ticket-trip-title', trip.title));
-                    content.appendChild(createTextElement('span', 'ticket-trip-class', trip.ticketClass));
                     content.appendChild(createTextElement('p', 'ticket-trip-layout', 'Greenline Royal · Seat Layout - 2 x 3'));
 
                     var details = document.createElement('div');
                     details.className = 'ticket-trip-details';
-                    details.appendChild(createTextElement('strong', 'ticket-trip-fare', 'Ksh' + formatFare(trip.fare)));
                     details.appendChild(createTextElement('span', 'ticket-trip-seats', trip.seatsLeft + ' Seats Left'));
-                    var selectButton = createTextElement('button', 'ticket-select-trip', 'Select Seat');
-                    selectButton.type = 'button';
-                    selectButton.dataset.tripIndex = String(trip.index);
-                    details.appendChild(selectButton);
+                    var fareOptions = createTextElement('div', 'ticket-trip-fares', '');
+                    trip.fareOptions.forEach(function (fareOption) {
+                        var selectButton = createTextElement('button', 'ticket-fare-option', '');
+                        selectButton.type = 'button';
+                        selectButton.dataset.tripIndex = String(trip.index);
+                        selectButton.dataset.ticketClass = fareOption.ticketClass;
+                        var className = createTextElement('span', 'ticket-fare-class', fareOption.ticketClass);
+                        var fare = createTextElement('strong', 'ticket-trip-fare',
+                            'Ksh ' + formatFare(fareOption.fare));
+                        var action = createTextElement('span', 'ticket-fare-action', 'Select Seat');
+                        selectButton.appendChild(className);
+                        selectButton.appendChild(fare);
+                        selectButton.appendChild(action);
+                        fareOptions.appendChild(selectButton);
+                    });
+                    details.appendChild(fareOptions);
 
                     card.appendChild(content);
                     card.appendChild(details);
@@ -1802,8 +1813,8 @@ canvas.gl-snow{
                 bookingDroppingPoint.value = search.to;
             }
 
-            function chooseTrip(trip) {
-                selectedTrip = trip;
+            function chooseTrip(trip, fareOption) {
+                selectedTrip = Object.assign({}, trip, fareOption);
                 selectedSeats = [];
                 passengerData = {};
                 copyDetails.checked = false;
@@ -1866,7 +1877,12 @@ canvas.gl-snow{
             tripResults.addEventListener('click', function (event) {
                 var button = event.target.closest('[data-trip-index]');
                 if (!button) return;
-                chooseTrip(trips[Number(button.dataset.tripIndex)]);
+                var trip = trips[Number(button.dataset.tripIndex)];
+                if (!trip) return;
+                var fareOption = trip.fareOptions.filter(function (option) {
+                    return option.ticketClass === button.dataset.ticketClass;
+                })[0];
+                if (fareOption) chooseTrip(trip, fareOption);
             });
 
             seatMap.addEventListener('click', function (event) {
