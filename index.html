@@ -48,7 +48,7 @@
     
     <!-- Custom Link -->
     <link rel="stylesheet" href="assets/main.css">
-    <link rel="stylesheet" href="assets/custom.css?v=booking-flow-7">
+    <link rel="stylesheet" href="assets/custom.css?v=booking-flow-9">
     
     </head>
 
@@ -1195,7 +1195,7 @@ canvas.gl-snow{
     <div id="ticketResultsModal" class="ticket-results-modal" aria-hidden="true">
         <div class="ticket-results-dialog" role="dialog" aria-modal="true" aria-labelledby="ticketResultsTitle">
             <button type="button" class="ticket-results-close" aria-label="Close">&times;</button>
-            <h3 id="ticketResultsTitle">Search Results</h3>
+            <h3 id="ticketResultsTitle" tabindex="-1">Search Results</h3>
             <div id="ticketResultsRoute" role="status" aria-live="polite"></div>
             <p class="booking-details-note" id="inventoryNotice">Trip options are demo examples and seat availability is randomized; neither is live inventory. GreenLine must confirm availability on WhatsApp.</p>
             <div class="ticket-trip-results" id="ticketTripResults"></div>
@@ -1830,8 +1830,8 @@ canvas.gl-snow{
                 seatSelectionStep.hidden = false;
                 modal.classList.add('booking-detail-open');
                 modalTitle.textContent = trip.title;
-                var firstAvailableSeat = seatMap.querySelector('.seat-available');
-                if (firstAvailableSeat) firstAvailableSeat.focus();
+                modal.querySelector('.ticket-results-dialog').scrollTop = 0;
+                modalTitle.focus({ preventScroll: true });
             }
 
             form.addEventListener('submit', function (event) {
