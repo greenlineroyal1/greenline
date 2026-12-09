@@ -10,6 +10,18 @@
     width: 100%;
 }
 
+@media (max-width: 575px) {
+    .amenities-slider {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .amenities-item {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+}
+
 #cookiePolicy.cookies-card {
     position: fixed;
     left: 50%;
@@ -150,9 +162,22 @@
 
 .header-trigger,
 .header-trigger-wrapper .top-bar-trigger {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    padding: 5px;
     border: 0;
     background: transparent;
     cursor: pointer;
+}
+
+.header-trigger-wrapper {
+    flex-wrap: nowrap;
+}
+
+.header-trigger {
+    margin-top: 0;
 }
 
 .header-trigger:focus-visible,
@@ -201,4 +226,9 @@
 .site-info-actions a:hover {
     background: #0a6f3d;
     color: #ffffff;
+}
+
+.footer-contacts li a {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
