@@ -2025,27 +2025,41 @@ canvas.gl-snow{
                 if (!passengerForm.reportValidity()) return;
 
                 var message = [
-                    'Hello GreenLine, please help confirm my booking:',
-                    'Trip: ' + selectedTrip.title,
-                    'Class: ' + selectedTrip.ticketClass,
-                    'Journey date: ' + formatTravelDate(bookingJourneyDate.value),
+                    'GREENLINE ROYAL - BOOKING REQUEST',
+                    '',
+                    'Dear GreenLine Royal Team,',
+                    'Please confirm availability for the following booking.',
+                    '',
+                    'JOURNEY DETAILS',
+                    'Route: ' + selectedTrip.title,
+                    'Travel class: ' + selectedTrip.ticketClass,
+                    'Travel date: ' + formatTravelDate(bookingJourneyDate.value),
                     'Pickup point: ' + search.from,
-                    'Dropping point: ' + (locationNamesById[bookingDroppingPoint.value] || search.to),
-                    'Departure: ' + selectedTrip.departure,
-                    'Selected seat(s): ' + selectedSeats.join(', ')
+                    'Drop-off point: ' + (locationNamesById[bookingDroppingPoint.value] || search.to),
+                    'Departure time: ' + selectedTrip.departure,
+                    'Seat(s) requested: ' + selectedSeats.join(', '),
+                    '',
+                    'PASSENGER DETAILS'
                 ];
                 selectedSeats.forEach(function (seat, index) {
                     var passenger = passengerData[seat];
                     message.push(
-                        'Passenger ' + (index + 1) + ' (Seat ' + seat + '): ' +
-                        passenger.fullName + ', ' + passenger.phone + ', ' + passenger.gender
+                        '',
+                        'Passenger ' + (index + 1) + ' (Seat ' + seat + ')',
+                        'Full name: ' + passenger.fullName,
+                        'Phone number: ' + passenger.phone,
+                        'Gender: ' + passenger.gender,
+                        'Fare: KES ' + formatFare(selectedTrip.fare)
                     );
-                    message.push('Seat ' + seat + ' amount: KES ' + formatFare(selectedTrip.fare));
                 });
                 message.push(
+                    '',
+                    'PAYMENT DETAILS',
                     'Total amount: KES ' + formatFare(selectedTrip.fare * selectedSeats.length),
-                    'M-Pesa Number to Pay: ' + paymentNumber.value.trim(),
-                    'Please confirm seat availability and payment instructions.'
+                    'M-Pesa number for payment: ' + paymentNumber.value.trim(),
+                    '',
+                    'Kindly confirm seat availability and provide the official payment instructions.',
+                    'Thank you.'
                 );
                 var whatsappUrl = 'https://wa.me/254731489730?text=' + encodeURIComponent(message.join('\n'));
                 window.location.assign(whatsappUrl);
