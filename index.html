@@ -52,13 +52,13 @@
     
     </head>
 
-<body>
+<body id="top">
     <div class="overlay"></div>
     
     
     <!-- Header Section Starts Here -->
 
-<div class="header-top">
+<div class="header-top" id="headerTop">
     <div class="container">
         <div class="header-top-area">
             <ul class="left-content">
@@ -82,9 +82,9 @@
                                             </select>
                 </div>
                                 <ul class="header-login">
-                    <li><a class="sign-in" href="#"><i class="fas fa-sign-in-alt"></i>Sign In</a></li>
+                    <li><a class="sign-in" href="#siteInfoModal" data-info-title="Sign In" data-info-message="Sign-in is not available on this static site. Contact GreenLine by phone or email for account assistance."><i class="fas fa-sign-in-alt"></i>Sign In</a></li>
                     <li>/</li>
-                    <li><a class="sign-up" href="#"><i class="fas fa-user-plus"></i>Sign Up</a></li>
+                    <li><a class="sign-up" href="#siteInfoModal" data-info-title="Sign Up" data-info-message="Online account registration is not available on this static site. Contact GreenLine by phone or email for assistance."><i class="fas fa-user-plus"></i>Sign Up</a></li>
                 </ul>
                                             </div>
         </div>
@@ -94,37 +94,37 @@
     <div class="container">
         <div class="header-bottom-area">
             <div class="logo">
-                <a href="#">
+                <a href="#top" aria-label="GreenLine home">
                     <img src="assets/logo.png" alt="Logo">
                 </a>
             </div> <!-- Logo End -->
-            <ul class="menu">
+            <ul class="menu" id="siteNavigation" aria-hidden="false">
                 <li>
-                    <a href="#">Home</a>
+                    <a href="#top">Home</a>
                 </li>
                                 <li>
-                    <a href="#">About</a>
+                    <a href="#about">About</a>
                 </li>
                                 <li>
-                    <a href="#">FAQs</a>
+                    <a href="#faqs">FAQs</a>
                 </li>
                 
                 <li>
-                    <a href="#">Blog</a>
+                    <a href="#routes">Routes</a>
                 </li>
                 <li>
-                    <a href="#">Contact</a>
+                    <a href="#contact">Contact</a>
                 </li>
             </ul>
             <div class="d-flex flex-wrap algin-items-center">
-                <a href="#" class="cmn--btn btn--sm">Buy Tickets</a>
+                <a href="#ticket-search" class="cmn--btn btn--sm">Buy Tickets</a>
                 <div class="header-trigger-wrapper d-flex d-lg-none ms-4">
-                    <div class="header-trigger d-block d-lg-none">
+                    <button type="button" class="header-trigger d-block d-lg-none" aria-label="Toggle navigation" aria-controls="siteNavigation" aria-expanded="false">
                         <span></span>
-                    </div>
-                    <div class="top-bar-trigger">
+                    </button>
+                    <button type="button" class="top-bar-trigger" aria-label="Toggle contact bar" aria-controls="headerTop" aria-expanded="false">
                         <i class="las la-ellipsis-v"></i>
-                    </div>
+                    </button>
                 </div><!-- Trigger End-->
             </div>
         </div>
@@ -537,7 +537,7 @@ canvas.gl-snow{
 </style>
 
 <!-- Banner Section Starts Here -->
-<section class="banner-section" style="background: url(assets/search-bg.jpeg) center / cover no-repeat;">
+<section class="banner-section" id="ticket-search" style="background: url(assets/search-bg.jpeg) center / cover no-repeat;">
 
             <div class="gl-lights" aria-hidden="true">
                             <span class="gl-bulb"><i style="--d: 0.00s"></i></span>
@@ -589,7 +589,7 @@ canvas.gl-snow{
                     </div>
                                 <h1 class="title">Get Your Ticket Online, Easy and Safely</h1>
                                     <p class="gl-festive-sub">Going home for the holidays? <b>Book early</b> — December seats go fast.</p>
-                                <a href="tickets" class="cmn--btn">Get ticket now</a>
+                                <a href="#ticket-search" class="cmn--btn">Get ticket now</a>
             </div>
             <div class="ticket-form-wrapper">
                 <div class="ticket-header nav-tabs nav border-0">
@@ -832,7 +832,7 @@ canvas.gl-snow{
 
 
                         <!-- Working Process Section Starts Here -->
-<section class="working-process padding-top padding-bottom">
+<section class="working-process padding-top padding-bottom" id="about">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-6 col-md-10">
@@ -953,6 +953,29 @@ canvas.gl-snow{
     </div>
 </section>
 <!-- Our Ameninies Section Ends Here -->
+<section class="faq-section padding-top padding-bottom" id="faqs">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2 class="title">Frequently Asked Questions</h2>
+        </div>
+        <details class="local-faq">
+            <summary>What are the ticket fares?</summary>
+            <p>Regular tickets are KES 1,700 and Executive tickets are KES 2,200.</p>
+        </details>
+        <details class="local-faq">
+            <summary>How do I request a booking?</summary>
+            <p>Select your pickup point, destination, and travel date, then choose a fare and continue in WhatsApp. GreenLine will confirm availability and payment details.</p>
+        </details>
+        <details class="local-faq">
+            <summary>Can I choose any pickup and drop-off point?</summary>
+            <p>Choose your points from the location suggestions in the ticket form. The pickup and drop-off lists contain the available stops.</p>
+        </details>
+        <details class="local-faq">
+            <summary>Can I pay for a ticket on this page?</summary>
+            <p>No. This static page does not process payments or confirm seats. Contact GreenLine through WhatsApp to confirm your booking and payment instructions.</p>
+        </details>
+    </div>
+</section>
                     <!-- Section Starts Here -->
     <section class="padding-bottom padding-top testimonial-section">
         <div class="container">
@@ -1002,7 +1025,7 @@ canvas.gl-snow{
     </section>
     <!-- Section Ends Here -->
                     <!-- Blog Section Starts Here -->
-<section class="blog-section padding-top padding-bottom">
+<section class="blog-section padding-top padding-bottom" id="routes">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-6 col-md-10">
@@ -1024,7 +1047,7 @@ canvas.gl-snow{
                                 <span class="date"><i class="las la-calendar-check"></i>20 Feb 2022</span>
                             </li>
                         </ul>
-                        <h4 class="title"><a href="#">Nairobi to Mombasa</a></h4>
+                        <h4 class="title"><a class="route-booking-link" href="#ticket-search" data-from="NAIROBI" data-to="MOMBASA">Nairobi to Mombasa</a></h4>
                         <p>Our buses are among the most affordable and accessible ways to get to Mombasa. We run both day and night trips, giving y...</p>
                     </div>
                 </div>
@@ -1040,7 +1063,7 @@ canvas.gl-snow{
                                 <span class="date"><i class="las la-calendar-check"></i>20 Feb 2022</span>
                             </li>
                         </ul>
-                        <h4 class="title"><a href="#">Nairobi to Western/Nyanza</a></h4>
+                        <h4 class="title"><a class="route-booking-link" href="#ticket-search" data-from="NAIROBI">Nairobi to Western/Nyanza</a></h4>
                         <p>If you’re planning to travel from Nairobi to Western and Nyanza, one of the most reliable, comfortable, and trusted ways...</p>
                     </div>
                 </div>
@@ -1056,7 +1079,7 @@ canvas.gl-snow{
                                 <span class="date"><i class="las la-calendar-check"></i>20 Feb 2022</span>
                             </li>
                         </ul>
-                        <h4 class="title"><a href="#">Nairobi to Mbale/Uganda</a></h4>
+                        <h4 class="title"><a class="route-booking-link" href="#ticket-search" data-from="NAIROBI" data-to="MBALE UGANDA">Nairobi to Mbale/Uganda</a></h4>
                         <p>This trip takes you from Kenya’s bustling capital deep into the peaceful green highlands of Uganda. It’s a route full of...</p>
                     </div>
                 </div>
@@ -1066,7 +1089,7 @@ canvas.gl-snow{
 </section>
 <!-- Blog Section Ends Here -->
                 <!-- Footer Section Starts Here -->
-<section class="footer-seciton">
+<section class="footer-seciton" id="contact">
     <div class="footer-top">
         <div class="container">
             <div class="row footer-wrapper gy-sm-5 gy-4">
@@ -1076,20 +1099,12 @@ canvas.gl-snow{
                             <img src="assets/logo.png" alt="Logo">
                         </div>
                         <p>Travel with class</p>
-                        <ul class="social-icons">
-                                                        <li>
-                                <a href="#"><i class="lab la-facebook-f"></i></a>
-                            </li>
-                                                        <li>
-                                <a href="#"><i class="lab la-twitter"></i></a>
-                            </li>
-                                                        <li>
-                                <a href="#"><i class="lab la-vimeo"></i></a>
-                            </li>
-                                                        <li>
-                                <a href="#"><i class="lab la-instagram"></i></a>
-                            </li>
-                                                    </ul>
+                        <ul class="social-icons" aria-label="Contact and booking">
+                            <li><a href="https://wa.me/254731489730" aria-label="Contact GreenLine on WhatsApp" target="_blank" rel="noopener noreferrer"><i class="lab la-whatsapp"></i></a></li>
+                            <li><a href="tel:0731489730" aria-label="Call GreenLine"><i class="las la-phone"></i></a></li>
+                            <li><a href="mailto:greenlinecompany22@gmail.com" aria-label="Email GreenLine"><i class="las la-envelope"></i></a></li>
+                            <li><a href="#ticket-search" aria-label="Book a ticket"><i class="las la-ticket-alt"></i></a></li>
+                        </ul>
                     </div>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
@@ -1097,16 +1112,16 @@ canvas.gl-snow{
                         <h4 class="widget-title">Useful Links</h4>
                         <ul class="footer-links">
                                                         <li>
-                                <a href="#">About</a>
+                                <a href="#about">About</a>
                             </li>
                                                         <li>
-                                <a href="#">FAQs</a>
+                                <a href="#faqs">FAQs</a>
                             </li>
                                                         <li>
-                                <a href="#">Blog</a>
+                                <a href="#routes">Routes</a>
                             </li>
                             <li>
-                                <a href="#">Contact</a>
+                                <a href="#contact">Contact</a>
                             </li>
                         </ul>
                     </div>
@@ -1116,13 +1131,13 @@ canvas.gl-snow{
                         <h4 class="widget-title">Policies</h4>
                         <ul class="footer-links">
                                                         <li>
-                                <a href="#">Privacy Policy</a>
+                                <a href="#siteInfoModal" data-info-title="Privacy Policy" data-info-message="A privacy policy document is not published on this static site. Contact GreenLine by phone or email to request the current policy.">Privacy Policy</a>
                             </li>
                                                         <li>
-                                <a href="#">Terms and Conditions</a>
+                                <a href="#siteInfoModal" data-info-title="Terms and Conditions" data-info-message="Terms and conditions are not published on this static site. Contact GreenLine by phone or email to request the current terms.">Terms and Conditions</a>
                             </li>
                                                         <li>
-                                <a href="#">Ticket Policies</a>
+                                <a href="#siteInfoModal" data-info-title="Ticket Policies" data-info-message="Ticket policies are not published on this static site. Contact GreenLine by phone or email for the current ticket policy.">Ticket Policies</a>
                             </li>
                             
                         </ul>
@@ -1157,7 +1172,7 @@ canvas.gl-snow{
         <i class="fas fa-cookie-bite"></i>
     </div>
     <p class="mt-4 cookies-card__content">
-        <font face="Exo, sans-serif"><span style="font-size: 18px;">We may use cookies or any other tracking technologies when you visit our website, including any other media form, mobile website, or mobile application related or connected to help customize the Site and improve your experience.</span></font><br>        <a href="#" target="_blank">learn more</a>
+        <font face="Exo, sans-serif"><span style="font-size: 18px;">We remember your cookie notice choice in this browser to improve your experience.</span></font><br>        <a href="#siteInfoModal" data-info-title="Cookie details" data-info-message="This page stores your cookie notice choice in your browser’s local storage so the notice stays dismissed on future visits.">Learn more</a>
     </p>
     <div class="cookies-card__btn mt-4">
         <a href="#" name="cookieAccept" class="cookies-btn">Allow</a>
@@ -1166,6 +1181,17 @@ canvas.gl-snow{
 <!-- cookies default end -->
  
 
+    <div id="siteInfoModal" class="ticket-results-modal" aria-hidden="true">
+        <div class="ticket-results-dialog" role="dialog" aria-modal="true" aria-labelledby="siteInfoTitle" aria-describedby="siteInfoMessage">
+            <button type="button" class="ticket-results-close site-info-close" aria-label="Close">&times;</button>
+            <h3 id="siteInfoTitle"></h3>
+            <p id="siteInfoMessage"></p>
+            <div class="site-info-actions">
+                <a href="tel:0731489730">Call 0731489730</a>
+                <a href="mailto:greenlinecompany22@gmail.com">Email GreenLine</a>
+            </div>
+        </div>
+    </div>
     <div id="ticketResultsModal" class="ticket-results-modal" aria-hidden="true">
         <div class="ticket-results-dialog" role="dialog" aria-modal="true" aria-labelledby="ticketResultsTitle">
             <button type="button" class="ticket-results-close" aria-label="Close">&times;</button>
@@ -1185,7 +1211,7 @@ canvas.gl-snow{
             </div>
         </div>
     </div>
-    <a href="javascript::void()" class="scrollToTop active"><i class="las la-chevron-up"></i></a>
+    <a href="#top" class="scrollToTop active" aria-label="Back to top"><i class="las la-chevron-up"></i></a>
     <script src="assets/locations.js"></script>
     <script>
         (function () {
@@ -1240,12 +1266,114 @@ canvas.gl-snow{
                 });
             });
 
+            document.querySelectorAll('.route-booking-link').forEach(function (link) {
+                link.addEventListener('click', function (event) {
+                    event.preventDefault();
+
+                    var pickup = fields[0];
+                    var destination = fields[1];
+                    var pickupName = link.dataset.from || '';
+                    var destinationName = link.dataset.to || '';
+
+                    function selectLocation(field, name) {
+                        var match = locations.filter(function (location) {
+                            return location.name.toLowerCase() === name.toLowerCase();
+                        })[0];
+                        field.input.value = match ? match.name : '';
+                        field.hidden.value = match ? match.id : '';
+                        field.list.style.display = 'none';
+                    }
+
+                    selectLocation(pickup, pickupName);
+                    selectLocation(destination, destinationName);
+                    document.getElementById('ticket-search').scrollIntoView({ behavior: 'smooth' });
+                    window.setTimeout(function () {
+                        (destinationName ? document.getElementById('banner_doj') : destination.input).focus();
+                    }, 300);
+                });
+            });
+
             document.addEventListener('click', function (event) {
                 fields.forEach(function (field) {
                     if (field.input && !field.input.parentElement.parentElement.contains(event.target)) {
                         field.list.style.display = 'none';
                     }
                 });
+            });
+        }());
+    </script>
+    <script>
+        (function () {
+            var navigation = document.getElementById('siteNavigation');
+            var navigationToggle = document.querySelector('.header-trigger');
+            var headerTop = document.getElementById('headerTop');
+            var headerTopToggle = document.querySelector('.top-bar-trigger');
+            var infoModal = document.getElementById('siteInfoModal');
+            var infoTitle = document.getElementById('siteInfoTitle');
+            var infoMessage = document.getElementById('siteInfoMessage');
+            var infoClose = infoModal ? infoModal.querySelector('.site-info-close') : null;
+
+            function setExpanded(toggle, panel, isExpanded) {
+                if (!toggle || !panel) return;
+                toggle.classList.toggle('active', isExpanded);
+                panel.classList.toggle('active', isExpanded);
+                toggle.setAttribute('aria-expanded', String(isExpanded));
+                panel.setAttribute('aria-hidden', String(!isExpanded));
+            }
+
+            if (navigationToggle && navigation) {
+                if (window.matchMedia('(max-width: 991px)').matches) {
+                    setExpanded(navigationToggle, navigation, false);
+                }
+                navigationToggle.addEventListener('click', function () {
+                    setExpanded(navigationToggle, navigation, !navigation.classList.contains('active'));
+                });
+                navigation.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        setExpanded(navigationToggle, navigation, false);
+                    });
+                });
+            }
+
+            if (headerTopToggle && headerTop) {
+                if (window.matchMedia('(max-width: 991px)').matches) {
+                    setExpanded(headerTopToggle, headerTop, false);
+                }
+                headerTopToggle.addEventListener('click', function () {
+                    setExpanded(headerTopToggle, headerTop, !headerTop.classList.contains('active'));
+                });
+            }
+
+            function closeInfoModal() {
+                if (!infoModal) return;
+                infoModal.classList.remove('open');
+                infoModal.setAttribute('aria-hidden', 'true');
+            }
+
+            document.addEventListener('click', function (event) {
+                var trigger = event.target.closest('[data-info-title]');
+                if (trigger && infoModal && infoTitle && infoMessage) {
+                    event.preventDefault();
+                    infoTitle.textContent = trigger.dataset.infoTitle;
+                    infoMessage.textContent = trigger.dataset.infoMessage;
+                    infoModal.classList.add('open');
+                    infoModal.setAttribute('aria-hidden', 'false');
+                    if (infoClose) infoClose.focus();
+                }
+            });
+
+            if (infoClose) infoClose.addEventListener('click', closeInfoModal);
+            if (infoModal) {
+                infoModal.addEventListener('click', function (event) {
+                    if (event.target === infoModal) closeInfoModal();
+                });
+            }
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key !== 'Escape') return;
+                closeInfoModal();
+                if (navigationToggle && navigation) setExpanded(navigationToggle, navigation, false);
+                if (headerTopToggle && headerTop) setExpanded(headerTopToggle, headerTop, false);
             });
         }());
     </script>
