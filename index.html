@@ -1166,21 +1166,6 @@ canvas.gl-snow{
 <!-- Footer Section Ends Here -->
 
 
-<!-- cookies default start -->
-<div id="cookiePolicy" class="cookies-card bg--default radius--10px text-center">
-    <div class="cookies-card__icon">
-        <i class="fas fa-cookie-bite"></i>
-    </div>
-    <p class="mt-4 cookies-card__content">
-        <font face="Exo, sans-serif"><span style="font-size: 18px;">We remember your cookie notice choice in this browser to improve your experience.</span></font><br>        <a href="#siteInfoModal" data-info-title="Cookie details" data-info-message="This page stores your cookie notice choice in your browser’s local storage so the notice stays dismissed on future visits.">Learn more</a>
-    </p>
-    <div class="cookies-card__btn mt-4">
-        <a href="#" name="cookieAccept" class="cookies-btn">Allow</a>
-    </div>
-</div>
-<!-- cookies default end -->
- 
-
     <div id="siteInfoModal" class="ticket-results-modal" aria-hidden="true">
         <div class="ticket-results-dialog" role="dialog" aria-modal="true" aria-labelledby="siteInfoTitle" aria-describedby="siteInfoMessage">
             <button type="button" class="ticket-results-close site-info-close" aria-label="Close">&times;</button>
@@ -1410,24 +1395,6 @@ canvas.gl-snow{
                 closeInfoModal();
                 if (navigationToggle && navigation) setExpanded(navigationToggle, navigation, false);
                 if (headerTopToggle && headerTop) setExpanded(headerTopToggle, headerTop, false);
-            });
-        }());
-    </script>
-    <script>
-        (function () {
-            var policy = document.getElementById('cookiePolicy');
-            var accept = document.querySelector('[name="cookieAccept"]');
-
-            if (!policy || !accept) return;
-            if (localStorage.getItem('greenline-cookie-accepted') === 'true') {
-                policy.style.display = 'none';
-                return;
-            }
-
-            accept.addEventListener('click', function (event) {
-                event.preventDefault();
-                localStorage.setItem('greenline-cookie-accepted', 'true');
-                policy.style.display = 'none';
             });
         }());
     </script>
