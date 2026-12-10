@@ -1200,6 +1200,10 @@ canvas.gl-snow{
                         <select id="bookingDroppingPoint" required></select>
                     </label>
                 </div>
+                <label class="booking-passenger-count">
+                    Number of Passengers
+                    <select id="bookingPassengerCount" required></select>
+                </label>
                 <div id="seatMap" class="seat-map" role="group" aria-label="Bus seat map" tabindex="-1"></div>
                 <div class="seat-legend" aria-label="Seat availability legend">
                     <span><i class="seat-legend-swatch available"></i>Available seats</span>
@@ -1217,6 +1221,10 @@ canvas.gl-snow{
                     </label>
                     <h5 id="selectedSeatsHeading" class="selected-seats-heading" hidden>Selected Seats</h5>
                     <div id="passengerDetails"></div>
+                    <div class="booking-total" aria-live="polite">
+                        <span id="bookingTotalLabel">Total for 0 passengers</span>
+                        <strong id="bookingTotal">KES 0</strong>
+                    </div>
                     <label class="payment-number-field">
                         M-Pesa Number to Pay
                         <input type="tel" id="paymentNumber" inputmode="tel" placeholder="e.g. 07XXXXXXXX or 01XXXXXXXX" required>
@@ -1411,11 +1419,14 @@ canvas.gl-snow{
             var passengerDetails = document.getElementById('passengerDetails');
             var passengerForm = document.getElementById('seatPassengerForm');
             var selectedSeatsHeading = document.getElementById('selectedSeatsHeading');
+            var bookingTotalLabel = document.getElementById('bookingTotalLabel');
+            var bookingTotal = document.getElementById('bookingTotal');
             var seatSelectionError = document.getElementById('seatSelectionError');
             var modalTitle = document.getElementById('ticketResultsTitle');
             var bookingJourneyDate = document.getElementById('bookingJourneyDate');
             var bookingPickupPoint = document.getElementById('bookingPickupPoint');
             var bookingDroppingPoint = document.getElementById('bookingDroppingPoint');
+            var bookingPassengerCount = document.getElementById('bookingPassengerCount');
             var paymentNumber = document.getElementById('paymentNumber');
             var copyDetails = document.getElementById('copyDetails');
             var backButton = document.getElementById('bookingBackButton');
@@ -1472,7 +1483,8 @@ canvas.gl-snow{
 
             if (!form || !modal || !tripResults || !seatSelectionStep || !seatMap ||
                 !passengerDetails || !passengerForm || !selectedSeatsHeading || !modalTitle ||
-                !bookingJourneyDate || !bookingPickupPoint || !bookingDroppingPoint || !paymentNumber) return;
+                !bookingTotalLabel || !bookingTotal || !bookingJourneyDate || !bookingPickupPoint ||
+                !bookingDroppingPoint || !bookingPassengerCount || !paymentNumber) return;
 
             if (dateInput) {
                 var today = new Date();
@@ -1489,6 +1501,10 @@ canvas.gl-snow{
 
             function formatFare(amount) {
                 return Number(amount).toLocaleString('en-KE');
+            }
+
+            function calculateBookingTotal() {
+                return selectedTrip ? selectedTrip.fare * Number(bookingPassengerCount.value || 0) : 0;
             }
 
             function formatTravelDate(value) {
@@ -1779,6 +1795,13 @@ canvas.gl-snow{
                 return wrapper;
             }
 
+            function updateBookingTotal() {
+                var passengerCount = Number(bookingPassengerCount.value || 0);
+                bookingTotalLabel.textContent = 'Total for ' + passengerCount + ' passenger' +
+                    (passengerCount === 1 ? '' : 's');
+                bookingTotal.textContent = 'KES ' + formatFare(calculateBookingTotal());
+            }
+
             function renderPassengerDetails() {
                 passengerDetails.textContent = '';
                 selectedSeats.forEach(function (seat) {
@@ -1807,6 +1830,7 @@ canvas.gl-snow{
                     passengerDetails.appendChild(card);
                 });
                 selectedSeatsHeading.hidden = selectedSeats.length === 0;
+                updateBookingTotal();
             }
 
             function updatePassengerValue(seat, field, value) {
@@ -1853,6 +1877,12 @@ canvas.gl-snow{
                 passengerData = {};
                 passengerDetails.textContent = '';
                 selectedSeatsHeading.hidden = true;
+                bookingPassengerCount.textContent = '';
+                var onePassengerOption = document.createElement('option');
+                onePassengerOption.value = '1';
+                onePassengerOption.textContent = '1 passenger';
+                bookingPassengerCount.appendChild(onePassengerOption);
+                updateBookingTotal();
                 paymentNumber.value = '';
                 paymentNumber.dataset.manual = 'false';
                 copyDetails.checked = false;
@@ -1873,6 +1903,15 @@ canvas.gl-snow{
                     bookingDroppingPoint.appendChild(option);
                 });
                 bookingDroppingPoint.value = String(search.toId);
+
+                bookingPassengerCount.textContent = '';
+                for (var count = 1; count <= selectedTrip.seatsLeft; count += 1) {
+                    var option = document.createElement('option');
+                    option.value = String(count);
+                    option.textContent = count + (count === 1 ? ' passenger' : ' passengers');
+                    bookingPassengerCount.appendChild(option);
+                }
+                bookingPassengerCount.value = '1';
             }
 
             function chooseTrip(trip) {
@@ -1956,6 +1995,11 @@ canvas.gl-snow{
                 var seat = seatButton.dataset.seatNumber;
                 var selectedIndex = selectedSeats.indexOf(seat);
                 if (selectedIndex === -1) {
+                    if (selectedSeats.length >= Number(bookingPassengerCount.value)) {
+                        seatSelectionError.textContent = 'You have selected seats for all ' +
+                            bookingPassengerCount.value + ' passengers.';
+                        return;
+                    }
                     selectedSeats.push(seat);
                     passengerData[seat] = { fullName: '', phone: '', gender: '' };
                 } else {
@@ -1965,7 +2009,9 @@ canvas.gl-snow{
                 renderSeatMap();
                 renderPassengerDetails();
                 copyFirstPassengerDetails();
-                seatSelectionError.textContent = '';
+                seatSelectionError.textContent = selectedSeats.length > Number(bookingPassengerCount.value)
+                    ? 'Deselect seats until you have exactly ' + bookingPassengerCount.value + ' passenger seats.'
+                    : '';
                 if (selectedIndex === -1) {
                     passengerDetails.querySelector('[data-seat="' + seat + '"][data-field="fullName"]').focus();
                 }
@@ -1990,6 +2036,12 @@ canvas.gl-snow{
             });
 
             copyDetails.addEventListener('change', copyFirstPassengerDetails);
+            bookingPassengerCount.addEventListener('change', function () {
+                updateBookingTotal();
+                seatSelectionError.textContent = selectedSeats.length > Number(bookingPassengerCount.value)
+                    ? 'Deselect seats until you have exactly ' + bookingPassengerCount.value + ' passenger seats.'
+                    : '';
+            });
             bookingJourneyDate.addEventListener('change', function () {
                 if (!bookingJourneyDate.value) return;
                 search.date = bookingJourneyDate.value;
@@ -2009,6 +2061,12 @@ canvas.gl-snow{
                 event.preventDefault();
                 if (!selectedTrip || !selectedSeats.length) {
                     seatSelectionError.textContent = 'Select at least one available seat before continuing.';
+                    seatMap.focus();
+                    return;
+                }
+                if (selectedSeats.length !== Number(bookingPassengerCount.value)) {
+                    seatSelectionError.textContent = 'Select exactly ' + bookingPassengerCount.value +
+                        ' available seats for your passengers before continuing.';
                     seatMap.focus();
                     return;
                 }
@@ -2055,7 +2113,7 @@ canvas.gl-snow{
                 message.push(
                     '',
                     'PAYMENT DETAILS',
-                    'Total amount: KES ' + formatFare(selectedTrip.fare * selectedSeats.length),
+                    'Total amount: KES ' + formatFare(calculateBookingTotal()),
                     'M-Pesa number for payment: ' + paymentNumber.value.trim(),
                     '',
                     'Kindly confirm seat availability and provide the official payment instructions.',
