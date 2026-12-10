@@ -2012,9 +2012,8 @@ canvas.gl-snow{
                 seatSelectionError.textContent = selectedSeats.length > Number(bookingPassengerCount.value)
                     ? 'Deselect seats until you have exactly ' + bookingPassengerCount.value + ' passenger seats.'
                     : '';
-                if (selectedIndex === -1) {
-                    passengerDetails.querySelector('[data-seat="' + seat + '"][data-field="fullName"]').focus();
-                }
+                var updatedSeat = seatMap.querySelector('[data-seat-number="' + seat + '"]');
+                if (updatedSeat) updatedSeat.focus({ preventScroll: true });
             });
 
             passengerDetails.addEventListener('input', function (event) {
