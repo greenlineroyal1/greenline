@@ -6950,7 +6950,7 @@ window.GL_TRIPS = {
     },
     {
       "id": 169,
-      "title": "NAIROBI - KAMPALA EXECUTIVE",
+      "title": "NAIROBI - KAMPALA UGANDA EXECUTIVE",
       "ticketClass": "Executive",
       "seatLayout": "2 x 2",
       "seatNumbers": [
@@ -7006,7 +7006,7 @@ window.GL_TRIPS = {
       "stops": [
         18,
         21,
-        233
+        337
       ],
       "amenities": [
         "Chargers",
