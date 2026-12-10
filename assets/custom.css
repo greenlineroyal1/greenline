@@ -456,9 +456,10 @@
     gap: 5px;
     width: min(760px, 100%);
     margin: 0 0 16px;
-    padding: 0;
-    border: 0;
-    background: transparent;
+    padding: 12px;
+    border: 1px solid #dfe7e3;
+    border-radius: 20px;
+    background: #f7faf8;
 }
 
 .seat-map-executive {
@@ -467,9 +468,13 @@
 
 .seat-map-row {
     display: grid;
-    grid-template-columns: repeat(2, minmax(26px, 1fr)) minmax(14px, 0.65fr) repeat(4, minmax(26px, 1fr));
+    grid-template-columns: repeat(2, minmax(26px, 1fr)) minmax(14px, 0.65fr) repeat(3, minmax(26px, 1fr));
     gap: 4px;
     align-items: center;
+}
+
+.seat-map-back-row {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
 .seat-map-executive .seat-map-row {
@@ -808,8 +813,12 @@
     }
 
     .seat-map-row {
-        grid-template-columns: repeat(2, minmax(22px, 1fr)) minmax(12px, 0.5fr) repeat(4, minmax(22px, 1fr));
+        grid-template-columns: repeat(2, minmax(22px, 1fr)) minmax(12px, 0.5fr) repeat(3, minmax(22px, 1fr));
         gap: 3px;
+    }
+
+    .seat-map-back-row {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
     }
 
     .seat-map-executive .seat-map-row {

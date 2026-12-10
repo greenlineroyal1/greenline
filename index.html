@@ -1443,20 +1443,20 @@ canvas.gl-snow{
                 locationNamesById[String(location.id)] = location.name;
             });
             var seatRows = [
-                ['1', '2', 'aisle', '', '', '', ''],
-                ['3', '4', 'aisle', '5', '6', '7', ''],
-                ['16', '17', 'aisle', '8', '9', '10', ''],
-                ['door', '13', 'aisle', '14', '15', '', ''],
-                ['11', '12', 'aisle', '18', '19', '20', ''],
-                ['21', '22', 'aisle', '23', '24', '25', ''],
-                ['26', '27', 'aisle', '28', '29', '30', ''],
-                ['31', '32', 'aisle', '33', '34', '35', ''],
-                ['36', '37', 'aisle', '38', '39', '40', ''],
-                ['41', '42', 'aisle', '43', '44', '45', ''],
-                ['46', '47', 'aisle', '48', '49', '50', ''],
-                ['51', '52', 'aisle', '53', '54', '55', ''],
-                ['56', '57', 'aisle', '58', '59', '60', ''],
-                ['61', '62', 'aisle', '63', '64', '65', '66']
+                ['1', '2', 'aisle', '', '', ''],
+                ['3', '4', 'aisle', '5', '6', '7'],
+                ['16', '17', 'aisle', '8', '9', '10'],
+                ['door', '13', 'aisle', '14', '15', ''],
+                ['11', '12', 'aisle', '18', '19', '20'],
+                ['21', '22', 'aisle', '23', '24', '25'],
+                ['26', '27', 'aisle', '28', '29', '30'],
+                ['31', '32', 'aisle', '33', '34', '35'],
+                ['36', '37', 'aisle', '38', '39', '40'],
+                ['41', '42', 'aisle', '43', '44', '45'],
+                ['46', '47', 'aisle', '48', '49', '50'],
+                ['51', '52', 'aisle', '53', '54', '55'],
+                ['56', '57', 'aisle', '58', '59', '60'],
+                ['61', '62', '63', '64', '65', '66']
             ];
             var executiveSeatRows = [
                 ['5', '6', 'aisle', '3', '4'],
@@ -1726,7 +1726,7 @@ canvas.gl-snow{
                 rows.forEach(function (row, rowIndex) {
                     var rowElement = document.createElement('div');
                     rowElement.className = 'seat-map-row';
-                    if (isExecutive && rowIndex === rows.length - 1) {
+                    if (rowIndex === rows.length - 1) {
                         rowElement.classList.add('seat-map-back-row');
                     }
                     row.forEach(function (value, columnIndex) {
