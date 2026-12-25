@@ -852,7 +852,7 @@ canvas.gl-snow{
                         </div>
                         <div class="content">
                             <h4 class="title">Search Your Bus</h4>
-                            <p>Enter your pickup point, dropping point and travel date to see sample trip options. Seat availability is randomly generated demo data and must be confirmed by GreenLine.</p>
+                            <p>Enter your pickup point, dropping point and travel date to see available trip options. Confirm seat availability with GreenLine.</p>
                         </div>
                     </div>
                 </div>
@@ -964,7 +964,7 @@ canvas.gl-snow{
         </details>
         <details class="local-faq">
             <summary>How do I request a booking?</summary>
-            <p>Select your pickup point, destination, and travel date; choose a trip and seats; then enter passenger and M-Pesa details. Continue to WhatsApp to request confirmation. Demo seat availability is not live and does not reserve a seat.</p>
+            <p>Select your pickup point, destination, and travel date; choose a trip and seats; then enter passenger and M-Pesa details. Continue to WhatsApp to request confirmation. Selecting seats does not reserve them.</p>
         </details>
         <details class="local-faq">
             <summary>Can I choose any pickup and drop-off point?</summary>
@@ -1100,7 +1100,7 @@ canvas.gl-snow{
                         </div>
                         <p>Travel with class</p>
                         <ul class="social-icons" aria-label="Contact and booking">
-                            <li><a href="https://wa.me/254731489730" aria-label="Contact GreenLine on WhatsApp" target="_blank" rel="noopener noreferrer"><i class="lab la-whatsapp"></i></a></li>
+                            <li><a href="https://wa.me/254731150940" aria-label="Contact GreenLine on WhatsApp" target="_blank" rel="noopener noreferrer"><i class="lab la-whatsapp"></i></a></li>
                             <li><a href="tel:0731489730" aria-label="Call GreenLine"><i class="las la-phone"></i></a></li>
                             <li><a href="mailto:greenlinecompany22@gmail.com" aria-label="Email GreenLine"><i class="las la-envelope"></i></a></li>
                             <li><a href="#ticket-search" aria-label="Book a ticket"><i class="las la-ticket-alt"></i></a></li>
@@ -1182,7 +1182,7 @@ canvas.gl-snow{
             <button type="button" class="ticket-results-close" aria-label="Close">&times;</button>
             <h3 id="ticketResultsTitle" tabindex="-1">Search Results</h3>
             <div id="ticketResultsRoute" role="status" aria-live="polite"></div>
-            <p class="booking-details-note" id="inventoryNotice">Routes and fares are reference snapshots; seat availability is randomized demo data, not live inventory. Confirm current details with GreenLine on WhatsApp.</p>
+            <p class="booking-details-note" id="inventoryNotice">Routes and fares are reference snapshots. Confirm current seat availability and details with GreenLine on WhatsApp.</p>
             <div class="ticket-trip-results" id="ticketTripResults"></div>
             <section id="seatSelectionStep" class="seat-selection-step" hidden aria-labelledby="seatSelectionTitle">
                 <h4 id="seatSelectionTitle">Click on Seat to select or deselect</h4>
@@ -1516,7 +1516,7 @@ canvas.gl-snow{
             if (tripCatalog && tripCatalog.snapshotDate) {
                 inventoryNotice.textContent = 'Routes and fares reflect the reference snapshot for ' +
                     formatTravelDate(tripCatalog.snapshotDate) +
-                    '. Seat availability is randomized demo data, not live inventory; confirm current details on WhatsApp.';
+                    '. Confirm current seat availability and details on WhatsApp.';
             }
 
             function createSeatStatuses(seatNumbers) {
@@ -1709,7 +1709,7 @@ canvas.gl-snow{
                     var status = seat === 'SS'
                         ? 'reserved'
                         : selectedSeats.indexOf(seat) !== -1 ? 'selected' : selectedTrip.seatStatuses[seat];
-                    var seatButton = createTextElement('button', 'demo-seat seat-' + status, seat);
+                    var seatButton = createTextElement('button', 'seat-option seat-' + status, seat);
                     seatButton.type = 'button';
                     seatButton.dataset.seatNumber = seat;
                     seatButton.setAttribute('aria-pressed', String(status === 'selected'));
@@ -1745,7 +1745,7 @@ canvas.gl-snow{
                         }
 
                         var status = selectedSeats.indexOf(value) !== -1 ? 'selected' : selectedTrip.seatStatuses[value];
-                        var seatButton = createTextElement('button', 'demo-seat seat-' + status, value);
+                        var seatButton = createTextElement('button', 'seat-option seat-' + status, value);
                         seatButton.type = 'button';
                         seatButton.dataset.seatNumber = value;
                         seatButton.setAttribute('aria-pressed', String(status === 'selected'));
@@ -1990,7 +1990,7 @@ canvas.gl-snow{
             });
 
             seatMap.addEventListener('click', function (event) {
-                var seatButton = event.target.closest('.demo-seat');
+                var seatButton = event.target.closest('.seat-option');
                 if (!seatButton || seatButton.disabled || !selectedTrip) return;
                 var seat = seatButton.dataset.seatNumber;
                 var selectedIndex = selectedSeats.indexOf(seat);
@@ -2118,7 +2118,7 @@ canvas.gl-snow{
                     'Kindly confirm seat availability and provide the official payment instructions.',
                     'Thank you.'
                 );
-                var whatsappUrl = 'https://wa.me/254731489730?text=' + encodeURIComponent(message.join('\n'));
+                var whatsappUrl = 'https://wa.me/254731150940?text=' + encodeURIComponent(message.join('\n'));
                 window.location.assign(whatsappUrl);
             });
 

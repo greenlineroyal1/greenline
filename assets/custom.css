@@ -380,7 +380,7 @@
 
 .ticket-select-trip:focus-visible,
 .booking-back-button:focus-visible,
-.demo-seat:focus-visible {
+.seat-option:focus-visible {
     outline: 3px solid rgba(12, 138, 80, 0.35);
     outline-offset: 2px;
 }
@@ -486,7 +486,7 @@
     grid-template-columns: repeat(5, minmax(26px, 1fr));
 }
 
-.demo-seat {
+.seat-option {
     width: 100%;
     min-width: 0;
     min-height: 34px;
@@ -500,37 +500,37 @@
     cursor: pointer;
 }
 
-.demo-seat.seat-selected {
+.seat-option.seat-selected {
     border-color: #145da0;
     background: #2679c9;
 }
 
-.demo-seat.seat-gents {
+.seat-option.seat-gents {
     border-color: #3c65a5;
     background: #5b86c7;
 }
 
-.demo-seat.seat-ladies {
+.seat-option.seat-ladies {
     border-color: #a94272;
     background: #cf6b98;
 }
 
-.demo-seat.seat-others {
+.seat-option.seat-others {
     border-color: #6951a6;
     background: #8b70c5;
 }
 
-.demo-seat.seat-reserved {
+.seat-option.seat-reserved {
     border-color: #ae7724;
     background: #d7a348;
 }
 
-.demo-seat.seat-unavailable {
+.seat-option.seat-unavailable {
     border-color: #78827d;
     background: #9da7a2;
 }
 
-.demo-seat:disabled {
+.seat-option:disabled {
     cursor: not-allowed;
     opacity: 0.8;
 }
@@ -829,7 +829,7 @@
         grid-template-columns: repeat(5, minmax(22px, 1fr));
     }
 
-    .demo-seat {
+    .seat-option {
         min-height: 30px;
         font-size: 11px;
     }
