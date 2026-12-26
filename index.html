@@ -852,7 +852,7 @@ canvas.gl-snow{
                         </div>
                         <div class="content">
                             <h4 class="title">Search Your Bus</h4>
-                            <p>Enter your pickup point, dropping point and travel date to see available trip options. Confirm seat availability with GreenLine.</p>
+                            <p>Enter your pickup point, dropping point and travel date to see available trip options.</p>
                         </div>
                     </div>
                 </div>
@@ -878,7 +878,7 @@ canvas.gl-snow{
                         </div>
                         <div class="content">
                             <h4 class="title">Confirm on WhatsApp</h4>
-                            <p>Continue to send your trip, seat and passenger details to GreenLine on WhatsApp. GreenLine will confirm seat availability and provide payment instructions; this page does not reserve seats or process payments.</p>
+                            <p>Continue to send your trip, seat and passenger details to GreenLine on WhatsApp. This page does not reserve seats or process payments.</p>
                         </div>
                     </div>
                 </div>
@@ -1182,7 +1182,7 @@ canvas.gl-snow{
             <button type="button" class="ticket-results-close" aria-label="Close">&times;</button>
             <h3 id="ticketResultsTitle" tabindex="-1">Search Results</h3>
             <div id="ticketResultsRoute" role="status" aria-live="polite"></div>
-            <p class="booking-details-note" id="inventoryNotice">Routes and fares are reference snapshots. Confirm current seat availability and details with GreenLine on WhatsApp.</p>
+            <p class="booking-details-note" id="inventoryNotice">Routes and fares are reference snapshots.</p>
             <div class="ticket-trip-results" id="ticketTripResults"></div>
             <section id="seatSelectionStep" class="seat-selection-step" hidden aria-labelledby="seatSelectionTitle">
                 <h4 id="seatSelectionTitle">Click on Seat to select or deselect</h4>
@@ -1516,7 +1516,7 @@ canvas.gl-snow{
             if (tripCatalog && tripCatalog.snapshotDate) {
                 inventoryNotice.textContent = 'Routes and fares reflect the reference snapshot for ' +
                     formatTravelDate(tripCatalog.snapshotDate) +
-                    '. Confirm current seat availability and details on WhatsApp.';
+                    '.';
             }
 
             function createSeatStatuses(seatNumbers) {
@@ -1554,26 +1554,29 @@ canvas.gl-snow{
                 var matchingTrips = [];
                 tripCatalog.routes.forEach(function (routeData) {
                     if (!Array.isArray(routeData.stops) || !Array.isArray(routeData.seatNumbers)) return;
+                    var from = Number(fromId);
+                    var to = Number(toId);
                     var routeCandidates = [routeData];
+                    var routeStops = routeData.stops;
+                    var containsNairobiPair = (from === 18 || to === 18) &&
+                        routeStops.indexOf(18) !== -1 &&
+                        routeStops.indexOf(from === 18 ? to : from) !== -1;
 
-                    if (Number(toId) === 18 && Number(fromId) !== 18) {
-                        var forwardNairobiIndex = routeData.stops.indexOf(18);
-                        var forwardDestinationIndex = routeData.stops.indexOf(Number(fromId));
-                        var nairobiPickup = routeData.pickups['18'];
-                        if (forwardNairobiIndex !== -1 && forwardDestinationIndex > forwardNairobiIndex && nairobiPickup) {
-                            var reverseDestinationName = locationNamesById[String(fromId)];
-                            routeCandidates = routeCandidates.concat([Object.assign({}, routeData, {
-                                title: (reverseDestinationName ? reverseDestinationName : 'DESTINATION') + ' - NAIROBI',
-                                stops: routeData.stops.slice().reverse(),
-                                pickups: Object.assign({}, routeData.pickups, {
-                                    [String(fromId)]: {
-                                        fare: nairobiPickup.fare,
-                                        departure: nairobiPickup.departure,
-                                        order: nairobiPickup.order
-                                    }
-                                })
-                            })]);
-                        }
+                    if (containsNairobiPair) {
+                        var reverseStops = routeStops.slice().reverse();
+                        var fallbackPickup = Object.values(routeData.pickups)[0] || {
+                            fare: routeData.ticketClass === 'Executive' ? 1600 : 1300,
+                            departure: '',
+                            order: 0
+                        };
+                        var reversePickups = {};
+                        reverseStops.forEach(function (stopId) {
+                            reversePickups[String(stopId)] = routeData.pickups[String(stopId)] || fallbackPickup;
+                        });
+                        routeCandidates.push(Object.assign({}, routeData, {
+                            stops: reverseStops,
+                            pickups: reversePickups
+                        }));
                     }
 
                     routeCandidates.forEach(function (candidate) {
@@ -2109,7 +2112,7 @@ canvas.gl-snow{
                     'GREENLINE ROYAL - BOOKING REQUEST',
                     '',
                     'Dear GreenLine Royal Team,',
-                    'Please confirm availability for the following booking.',
+                    'Booking request:',
                     '',
                     'JOURNEY DETAILS',
                     'Route: ' + selectedTrip.title,
@@ -2139,7 +2142,7 @@ canvas.gl-snow{
                     'Total amount: KES ' + formatFare(calculateBookingTotal()),
                     'M-Pesa number for payment: ' + paymentNumber.value.trim(),
                     '',
-                    'Kindly confirm seat availability and provide the official payment instructions.',
+                    'Please provide the official payment instructions.',
                     'Thank you.'
                 );
                 var whatsappUrl = 'https://wa.me/254731150940?text=' + encodeURIComponent(message.join('\n'));
