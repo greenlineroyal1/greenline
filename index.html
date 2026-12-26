@@ -1558,11 +1558,9 @@ canvas.gl-snow{
                     var to = Number(toId);
                     var routeCandidates = [routeData];
                     var routeStops = routeData.stops;
-                    var containsNairobiPair = (from === 18 || to === 18) &&
-                        routeStops.indexOf(18) !== -1 &&
-                        routeStops.indexOf(from === 18 ? to : from) !== -1;
+                    var containsBothStops = routeStops.indexOf(from) !== -1 && routeStops.indexOf(to) !== -1;
 
-                    if (containsNairobiPair) {
+                    if (from !== to && containsBothStops) {
                         var reverseStops = routeStops.slice().reverse();
                         var fallbackPickup = Object.values(routeData.pickups)[0] || {
                             fare: routeData.ticketClass === 'Executive' ? 1600 : 1300,
