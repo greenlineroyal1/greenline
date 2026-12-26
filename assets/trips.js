@@ -2336,92 +2336,92 @@ window.GL_TRIPS = {
       "amenities": [],
       "pickups": {
         "18": {
-          "fare": 2800,
+          "fare": 1300,
           "departure": "08:00 PM",
           "order": 3
         },
         "19": {
-          "fare": 2800,
+          "fare": 1300,
           "departure": "08:00 PM",
           "order": 3
         },
         "20": {
-          "fare": 2800,
+          "fare": 1300,
           "departure": "08:00 PM",
           "order": 3
         },
         "21": {
-          "fare": 2800,
+          "fare": 1300,
           "departure": "08:00 PM",
           "order": 3
         },
         "29": {
-          "fare": 2800,
+          "fare": 1300,
           "departure": "08:00 PM",
           "order": 3
         },
         "30": {
-          "fare": 2800,
+          "fare": 1300,
           "departure": "08:00 PM",
           "order": 3
         },
         "31": {
-          "fare": 2800,
+          "fare": 1300,
           "departure": "08:00 PM",
           "order": 3
         },
         "32": {
-          "fare": 2800,
+          "fare": 1300,
           "departure": "08:00 PM",
           "order": 3
         },
         "49": {
-          "fare": 2800,
+          "fare": 1300,
           "departure": "08:00 PM",
           "order": 3
         },
         "51": {
-          "fare": 2800,
+          "fare": 1300,
           "departure": "08:00 PM",
           "order": 3
         },
         "53": {
-          "fare": 2800,
+          "fare": 1300,
           "departure": "08:00 PM",
           "order": 3
         },
         "54": {
-          "fare": 2800,
+          "fare": 1300,
           "departure": "08:00 PM",
           "order": 3
         },
         "55": {
-          "fare": 2800,
+          "fare": 1300,
           "departure": "08:00 PM",
           "order": 3
         },
         "56": {
-          "fare": 2800,
+          "fare": 1300,
           "departure": "08:00 PM",
           "order": 3
         },
         "57": {
-          "fare": 2800,
+          "fare": 1300,
           "departure": "08:00 PM",
           "order": 3
         },
         "58": {
-          "fare": 2800,
+          "fare": 1300,
           "departure": "08:00 PM",
           "order": 3
         },
         "59": {
-          "fare": 2800,
+          "fare": 1300,
           "departure": "08:00 PM",
           "order": 2
         },
         "141": {
-          "fare": 2800,
+          "fare": 1300,
           "departure": "08:00 PM",
           "order": 3
         }
@@ -2511,52 +2511,52 @@ window.GL_TRIPS = {
       ],
       "pickups": {
         "18": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "09:30 PM",
           "order": 106
         },
         "21": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "09:30 PM",
           "order": 114
         },
         "138": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "09:30 PM",
           "order": 18
         },
         "183": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "09:30 PM",
           "order": 0
         },
         "222": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "09:30 PM",
           "order": 0
         },
         "224": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "09:30 PM",
           "order": 0
         },
         "225": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "09:30 PM",
           "order": 0
         },
         "226": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "09:30 PM",
           "order": 0
         },
         "227": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "09:30 PM",
           "order": 0
         },
         "234": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "09:30 PM",
           "order": 0
         }
@@ -3873,97 +3873,97 @@ window.GL_TRIPS = {
       ],
       "pickups": {
         "8": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "07:00 PM",
           "order": 0
         },
         "9": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "08:00 PM",
           "order": 1
         },
         "11": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "08:00 PM",
           "order": 1
         },
         "12": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "08:00 PM",
           "order": 1
         },
         "13": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "08:20 PM",
           "order": 1
         },
         "15": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "08:20 PM",
           "order": 0
         },
         "16": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "09:00 PM",
           "order": 2
         },
         "17": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "10:00 PM",
           "order": 103
         },
         "28": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "09:00 PM",
           "order": 2
         },
         "33": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "07:00 PM",
           "order": 3
         },
         "41": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "11:00 PM",
           "order": 3
         },
         "46": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "09:00 PM",
           "order": 2
         },
         "47": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "08:00 PM",
           "order": 1
         },
         "48": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "12:45 AM",
           "order": 3
         },
         "146": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "07:30 PM",
           "order": 1
         },
         "199": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "08:20 PM",
           "order": 0
         },
         "240": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "07:00 PM",
           "order": 1
         },
         "244": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "07:00 PM",
           "order": 1
         },
         "273": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "07:30 PM",
           "order": 1
         }
@@ -5115,97 +5115,97 @@ window.GL_TRIPS = {
       ],
       "pickups": {
         "61": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "10:30 PM",
           "order": 0
         },
         "62": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "10:00 PM",
           "order": 0
         },
         "65": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "08:30 PM",
           "order": 0
         },
         "66": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "10:00 PM",
           "order": 0
         },
         "68": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "08:30 PM",
           "order": 0
         },
         "69": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "08:30 PM",
           "order": 0
         },
         "114": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "10:00 PM",
           "order": 0
         },
         "115": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "08:30 PM",
           "order": 2
         },
         "124": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "08:30 PM",
           "order": 0
         },
         "125": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "08:30 PM",
           "order": 0
         },
         "126": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "08:30 PM",
           "order": 0
         },
         "130": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "08:30 PM",
           "order": 0
         },
         "193": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "09:00 PM",
           "order": 0
         },
         "294": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "08:30 PM",
           "order": 0
         },
         "295": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "08:30 PM",
           "order": 0
         },
         "299": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "08:30 PM",
           "order": 0
         },
         "300": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "09:00 PM",
           "order": 0
         },
         "313": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "10:00 PM",
           "order": 0
         },
         "320": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "11:00 PM",
           "order": 0
         }
@@ -5313,92 +5313,92 @@ window.GL_TRIPS = {
       ],
       "pickups": {
         "61": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "10:15 PM",
           "order": 1
         },
         "62": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "10:15 PM",
           "order": 1
         },
         "65": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "09:00 PM",
           "order": 1
         },
         "66": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "10:00 PM",
           "order": 1
         },
         "67": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "09:30 PM",
           "order": 0
         },
         "68": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "09:00 PM",
           "order": 1
         },
         "69": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "09:00 PM",
           "order": 1
         },
         "114": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "09:00 PM",
           "order": 1
         },
         "115": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "09:00 PM",
           "order": 4
         },
         "123": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "09:00 PM",
           "order": 0
         },
         "163": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "09:00 PM",
           "order": 0
         },
         "179": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "09:00 PM",
           "order": 4
         },
         "307": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "09:00 PM",
           "order": 0
         },
         "312": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "09:00 PM",
           "order": 0
         },
         "313": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "10:00 PM",
           "order": 1
         },
         "318": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "09:00 PM",
           "order": 0
         },
         "319": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "09:00 PM",
           "order": 0
         },
         "320": {
-          "fare": 1800,
+          "fare": 1600,
           "departure": "10:30 PM",
           "order": 1
         }
@@ -6413,102 +6413,102 @@ window.GL_TRIPS = {
       ],
       "pickups": {
         "63": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "08:00 PM",
           "order": 1
         },
         "64": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "08:00 PM",
           "order": 1
         },
         "80": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "08:00 PM",
           "order": 1
         },
         "87": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "08:30 PM",
           "order": 1
         },
         "95": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "08:00 PM",
           "order": 1
         },
         "100": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "08:00 PM",
           "order": 1
         },
         "101": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "08:00 PM",
           "order": 2
         },
         "103": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "09:30 PM",
           "order": 1
         },
         "104": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "08:00 PM",
           "order": 1
         },
         "105": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "09:00 PM",
           "order": 0
         },
         "106": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "08:00 PM",
           "order": 2
         },
         "108": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "08:00 PM",
           "order": 2
         },
         "109": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "09:00 PM",
           "order": 1
         },
         "110": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "08:30 PM",
           "order": 1
         },
         "111": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "08:00 PM",
           "order": 1
         },
         "112": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "08:00 PM",
           "order": 1
         },
         "113": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "08:00 PM",
           "order": 1
         },
         "179": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "08:00 PM",
           "order": 1
         },
         "330": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "08:00 PM",
           "order": 1
         },
         "331": {
-          "fare": 1700,
+          "fare": 1600,
           "departure": "08:00 PM",
           "order": 1
         }
@@ -7015,12 +7015,12 @@ window.GL_TRIPS = {
       ],
       "pickups": {
         "18": {
-          "fare": 3300,
+          "fare": 1600,
           "departure": "08:00 PM",
           "order": 109
         },
         "21": {
-          "fare": 3300,
+          "fare": 1600,
           "departure": "08:00 PM",
           "order": 110
         }
@@ -7089,12 +7089,12 @@ window.GL_TRIPS = {
       ],
       "pickups": {
         "18": {
-          "fare": 2200,
+          "fare": 1600,
           "departure": "08:00 PM",
           "order": 111
         },
         "21": {
-          "fare": 2200,
+          "fare": 1600,
           "departure": "08:00 PM",
           "order": 112
         }
@@ -7147,12 +7147,12 @@ window.GL_TRIPS = {
       ],
       "pickups": {
         "18": {
-          "fare": 1700,
+          "fare": 1300,
           "departure": "08:30 PM",
           "order": 113
         },
         "21": {
-          "fare": 1700,
+          "fare": 1300,
           "departure": "08:30 PM",
           "order": 114
         }
