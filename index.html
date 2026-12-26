@@ -1554,13 +1554,37 @@ canvas.gl-snow{
                 var matchingTrips = [];
                 tripCatalog.routes.forEach(function (routeData) {
                     if (!Array.isArray(routeData.stops) || !Array.isArray(routeData.seatNumbers)) return;
-                    var pickup = routeData.pickups[String(fromId)];
-                    var pickupIndex = routeData.stops.indexOf(Number(fromId));
-                    var dropoffIndex = routeData.stops.indexOf(Number(toId));
-                    if (!pickup || pickupIndex === -1 || dropoffIndex <= pickupIndex) return;
-                    matchingTrips.push({
-                        order: pickup.order,
-                        trip: Object.assign({}, routeData, pickup)
+                    var routeCandidates = [routeData];
+
+                    if (Number(toId) === 18 && Number(fromId) !== 18) {
+                        var forwardNairobiIndex = routeData.stops.indexOf(18);
+                        var forwardDestinationIndex = routeData.stops.indexOf(Number(fromId));
+                        var nairobiPickup = routeData.pickups['18'];
+                        if (forwardNairobiIndex !== -1 && forwardDestinationIndex > forwardNairobiIndex && nairobiPickup) {
+                            var reverseDestinationName = locationNamesById[String(fromId)];
+                            routeCandidates = routeCandidates.concat([Object.assign({}, routeData, {
+                                title: (reverseDestinationName ? reverseDestinationName : 'DESTINATION') + ' - NAIROBI',
+                                stops: routeData.stops.slice().reverse(),
+                                pickups: Object.assign({}, routeData.pickups, {
+                                    [String(fromId)]: {
+                                        fare: nairobiPickup.fare,
+                                        departure: nairobiPickup.departure,
+                                        order: nairobiPickup.order
+                                    }
+                                })
+                            })]);
+                        }
+                    }
+
+                    routeCandidates.forEach(function (candidate) {
+                        var pickup = candidate.pickups[String(fromId)];
+                        var pickupIndex = candidate.stops.indexOf(Number(fromId));
+                        var dropoffIndex = candidate.stops.indexOf(Number(toId));
+                        if (!pickup || pickupIndex === -1 || dropoffIndex <= pickupIndex) return;
+                        matchingTrips.push({
+                            order: pickup.order,
+                            trip: Object.assign({}, candidate, pickup)
+                        });
                     });
                 });
                 matchingTrips.sort(function (left, right) {
